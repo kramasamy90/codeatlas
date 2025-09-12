@@ -7,6 +7,7 @@ def get_first_child_of_type(node, type):
             return child
     return None
 
+
 def get_all_children_of_type(node, type):
     children = []
     for child in node.children:
@@ -14,8 +15,10 @@ def get_all_children_of_type(node, type):
             children.append(child)
     return children
 
+
 def file_to_bytes(path): 
     return pathlib.Path(path).read_bytes()
+
 
 def text(code, node):
     '''

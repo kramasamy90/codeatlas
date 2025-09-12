@@ -18,7 +18,9 @@ if __name__ == '__main__':
         file_parser = FileParser(file_path)
         representations.extend(file_parser.parse())
     
-    print(representations[0])
-    
-    # renderer = Renderer(representation)
-    # renderer.render()
+    # Print all parsed class representations (if any)
+    if not representations:
+        print("No class representations found.")
+    else:
+        for representation in representations:
+            print(representation)

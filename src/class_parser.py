@@ -39,6 +39,13 @@ class ClassParser:
 
         # Get class name and id.
         name_node = utils.get_first_child_of_type(self.root, 'type_identifier')
+
+        # The below is edge case that happens when there is 
+        # template instantiation. 
+        # TODO:Handle this case better.
+        if name_node is None:
+            return None
+
         self.class_name = utils.text(self.code_bytes, name_node)
         self.representation['name'] = self.class_name
         self.class_id = self.prefix + "_" + self.representation['name']

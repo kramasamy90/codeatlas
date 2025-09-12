@@ -23,7 +23,9 @@ class FileParser:
         for class_node in self.class_nodes:
             class_parser = \
                 ClassParser(self.code_bytes, self.tree, class_node, self.prefix)
-            representations.append(class_parser.parse())
+            representation = class_parser.parse()
+            if representation is not None:
+                representations.append(representation)
         return representations
 
 
